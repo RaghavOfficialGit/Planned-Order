@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build output
+gen/
+dist/
+*.zip
+
+# IDE
+.idea/
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# Test coverage
+coverage/
+
+# Environment
+.env
+.env.local
+default-env.json
+
+# SQLite
+*.db
+*.sqlite
+
+# MTA build
+mta_archives/
+*.mtar

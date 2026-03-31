@@ -1,0 +1,17 @@
+specVersion: "3.0"
+metadata:
+  name: plannedorder
+type: application
+framework:
+  name: SAPUI5
+  version: "1.120.0"
+builder:
+  resources:
+    excludes:
+      - "/test/**"
+      - "/localService/**"
+  customTasks:
+    - name: ui5-task-zipper
+      afterTask: generateCachebusterInfo
+      configuration:
+        archiveName: plannedorder

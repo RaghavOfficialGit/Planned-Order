@@ -1,0 +1,40 @@
+{
+  "xsappname": "com.mycompany.my-cap-project.PlannedOrder",
+  "tenant-mode": "dedicated",
+  "description": "Security config for com.mycompany.my-cap-project.PlannedOrder",
+  "scopes": [
+    {
+      "name": "$XSAPPNAME.admin",
+      "description": "Admin scope"
+    },
+    {
+      "name": "$XSAPPNAME.viewer",
+      "description": "Viewer scope"
+    }
+  ],
+  "role-templates": [
+    {
+      "name": "Admin",
+      "description": "Administrator role",
+      "scope-references": [
+        "$XSAPPNAME.admin"
+      ]
+    },
+    {
+      "name": "Viewer",
+      "description": "Read-only viewer role",
+      "scope-references": [
+        "$XSAPPNAME.viewer"
+      ]
+    }
+  ],
+  "role-collections": [
+    {
+      "name": "com.mycompany.my-cap-project.PlannedOrder-Admin",
+      "description": "Administrator collection",
+      "role-template-references": [
+        "$XSAPPNAME.Admin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "requires": {
+    "db": {
+      "kind": "sqlite",
+      "credentials": {
+        "url": ":memory:"
+      }
+    },
+    "auth": {
+      "kind": "xsuaa",
+      "[production]": {
+        "kind": "xsuaa"
+      },
+      "[development]": {
+        "kind": "dummy"
+      }
+    },
+    "connectivity": {
+      "kind": "connectivity"
+    },
+    "destinations": {
+      "kind": "destination"
+    },
+    "[production]": {
+      "multitenancy": false
+    }
+  },
+  "build": {
+    "target": "gen",
+    "tasks": [
+      {
+        "for": "hana",
+        "src": "db",
+        "dest": "db"
+      },
+      {
+        "for": "node-cf",
+        "src": "srv",
+        "dest": "srv"
+      }
+    ]
+  }
+}
